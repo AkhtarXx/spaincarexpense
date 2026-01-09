@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚕 Spain Taxi Tracker - Tahir & Riwazan</title>
+    <meta name="description" content="Daily taxi expense tracker for Tahir and Riwazan in Spain">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🚕</span>
+                <h1>Spain Taxi Tracker</h1>
+            </div>
+            <div class="driver-badge" id="currentDriverBadge">
+                <span class="driver-name">Select Driver</span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="daily">
+                <span class="tab-icon">📝</span>
+                <span>Daily Entry</span>
+            </button>
+            <button class="tab" data-tab="monthly">
+                <span class="tab-icon">📊</span>
+                <span>Monthly</span>
+            </button>
+            <button class="tab" data-tab="expenses">
+                <span class="tab-icon">💰</span>
+                <span>Gastos</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Daily Entry Tab -->
+            <section id="daily" class="tab-content active">
+                <div class="card">
+                    <h2 class="card-title">📅 Daily Entry</h2>
+                    
+                    <!-- Driver Selection -->
+                    <div class="driver-selection">
+                        <button class="driver-btn" data-driver="Tahir">
+                            <span class="driver-avatar">👨‍✈️</span>
+                            <span>Tahir</span>
+                        </button>
+                        <button class="driver-btn" data-driver="Riwazan">
+                            <span class="driver-avatar">👨‍✈️</span>
+                            <span>Riwazan</span>
+                        </button>
+                    </div>
+
+                    <form id="dailyForm" class="form">
+                        <div class="form-group">
+                            <label for="entryDate">Date / Fecha</label>
+                            <input type="date" id="entryDate" required>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">💵 Income / Ingresos</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="taxiMeter">Taxi Meter</label>
+                                    <input type="number" id="taxiMeter" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fnApp">FN App</label>
+                                    <input type="number" id="fnApp" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fnCard">FN Card</label>
+                                    <input type="number" id="fnCard" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fnCash">FN Cash</label>
+                                    <input type="number" id="fnCash" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fnMeter">FN Meter</label>
+                                    <input type="number" id="fnMeter" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="talixo">Talixo</label>
+                                    <input type="number" id="talixo" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="visaCxSb">Visa Cx+Sb</label>
+                                    <input type="number" id="visaCxSb" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="propina">Propina (Tip)</label>
+                                    <input type="number" id="propina" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">💳 Payment Split</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cashAmount">Cash</label>
+                                    <input type="number" id="cashAmount" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="creditAmount">Credit (auto)</label>
+                                    <input type="number" id="creditAmount" step="0.01" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Auto Calculated Summary -->
+                        <div class="summary-box">
+                            <div class="summary-row">
+                                <span>Total Sale</span>
+                                <span class="summary-value" id="totalSale">€0.00</span>
+                            </div>
+                            <div class="summary-row highlight">
+                                <span>Your 55% Share</span>
+                                <span class="summary-value" id="share55">€0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Balance</span>
+                                <span class="summary-value" id="balance">€0.00</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <span>💾</span> Save Entry
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Monthly Tab -->
+            <section id="monthly" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Monthly Summary</h2>
+                        <div class="month-selector">
+                            <button class="btn-icon" id="prevMonth">←</button>
+                            <span id="currentMonth">January 2025</span>
+                            <button class="btn-icon" id="nextMonth">→</button>
+                        </div>
+                    </div>
+
+                    <!-- Driver Filter -->
+                    <div class="filter-bar">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Tahir">Tahir</button>
+                        <button class="filter-btn" data-filter="Riwazan">Riwazan</button>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card tahir">
+                            <span class="stat-label">Tahir 55%</span>
+                            <span class="stat-value" id="tahirTotal">€0.00</span>
+                        </div>
+                        <div class="stat-card riwazan">
+                            <span class="stat-label">Riwazan 55%</span>
+                            <span class="stat-value" id="riwazanTotal">€0.00</span>
+                        </div>
+                        <div class="stat-card total">
+                            <span class="stat-label">Total Sale</span>
+                            <span class="stat-value" id="monthlyTotal">€0.00</span>
+                        </div>
+                        <div class="stat-card profit">
+                            <span class="stat-label">Net Profit</span>
+                            <span class="stat-value" id="netProfit">€0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Entries Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Driver</th>
+                                    <th>Total</th>
+                                    <th>Cash</th>
+                                    <th>55%</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="entriesTable">
+                                <!-- Entries will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn-secondary" id="exportExcel">
+                        <span>📥</span> Download Excel
+                    </button>
+                </div>
+            </section>
+
+            <!-- Expenses (Gastos) Tab -->
+            <section id="expenses" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">💰 Monthly Expenses (Gastos)</h2>
+                    
+                    <div class="month-selector" style="margin-bottom: 1rem;">
+                        <button class="btn-icon" id="prevExpMonth">←</button>
+                        <span id="currentExpMonth">January 2025</span>
+                        <button class="btn-icon" id="nextExpMonth">→</button>
+                    </div>
+
+                    <form id="expensesForm" class="form">
+                        <div class="form-group">
+                            <label for="expenseDate">Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expenseType">Expense Type</label>
+                            <select id="expenseType" required>
+                                <option value="">Select...</option>
+                                <option value="Gasolina">Gasolina</option>
+                                <option value="Parking">Parking</option>
+                                <option value="Seguridad Social">Seguridad Social</option>
+                                <option value="Gestoria">Gestoria</option>
+                                <option value="Auto Nomo">Auto Nomo</option>
+                                <option value="Lavado">Lavado</option>
+                                <option value="Pupsosimpuestos">Pupsosimpuestos</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Comission Free Now">Comission Free Now</option>
+                                <option value="Comission Radio 033">Comission Radio 033</option>
+                                <option value="Comission Talixo">Comission Talixo</option>
+                                <option value="Comission TPV LC">Comission TPV LC</option>
+                                <option value="Comission TPV Sabadell">Comission TPV Sabadell</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount (€)</label>
+                            <input type="number" id="expenseAmount" step="0.01" placeholder="0.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expenseNote">Note (optional)</label>
+                            <input type="text" id="expenseNote" placeholder="Description...">
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <span>➕</span> Add Expense
+                        </button>
+                    </form>
+
+                    <!-- Expenses Summary -->
+                    <div class="summary-box" style="margin-top: 1.5rem;">
+                        <div class="summary-row highlight">
+                            <span>Total Gastos</span>
+                            <span class="summary-value" id="totalGastos">€0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Expenses List -->
+                    <div class="expenses-list" id="expensesList">
+                        <!-- Expenses will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

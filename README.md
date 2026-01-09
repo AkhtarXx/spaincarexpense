@@ -1,1 +1,1 @@
-# spaincarexpense
+#friend probelm solution vibe coded
